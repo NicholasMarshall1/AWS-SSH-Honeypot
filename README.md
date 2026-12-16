@@ -84,6 +84,8 @@ I then reviewed the Cowrie JSON logs and correlated the recorded commands with t
 
 This confirmed that Cowrie was successfully recording SSH connections, authentication events, and commands.
 
+![Cowrie Session Events](screenshots/05-cowrie-session-events.png)
+
 ## Phase 2 – AWS Cloud Deployment
 
 After successfully validating the local environment, I deployed a separate Cowrie honeypot on an AWS EC2 instance.
