@@ -102,7 +102,7 @@ After successfully validating the local environment, I deployed a separate Cowri
 | IAM Role | None attached |
 | IMDSv2 | Required |
 
-![AWS Inbound Rules](screenshots/08-cloud-inbound-rules.webp)
+![AWS Inbound Rules](screenshots/08-cloud-inbound-rules%285%29.webp)
 
 ### Security Configuration
 
