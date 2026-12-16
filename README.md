@@ -102,7 +102,7 @@ After successfully validating the local environment, I deployed a separate Cowri
 | IAM Role | None attached |
 | IMDSv2 | Required |
 
-![AWS Inbound Rules](screenshots/08-cloud-inbound-rules%285%29.webp)
+![AWS Inbound Rules](screenshots/08-cloud-inbound-rules.png)
 
 ### Security Configuration
 
@@ -115,7 +115,7 @@ Knowing that there is an inherent risk associated with deploying a honeypot, I i
 
 Before gathering any data, I had to remove the outbound security group rules to restrict the instance's ability to initiate any external connections, and I verified that Cowrie was actively listening on TCP port 2222 (Alternative SSH port).
 
-![AWS Outbound Restrictions](screenshots/06-cloud-outbound-restriction.webp)
+![AWS Outbound Restrictions](screenshots/06-cloud-outbound-restriction.png)
 
 ![Cloud Cowrie Listener](screenshots/07-cloud-cowrie-listener.png)
 
@@ -217,7 +217,7 @@ The United States, Indonesia, and the United Kingdom accounted for approximately
 
 [Launch Interactive Dashboard](https://nicholasmarshall1.github.io/AWS-SSH-Honeypot/)
 
-[![Geographic Connection Map](screenshots/12-geographic-connection-map.webp)](https://nicholasmarshall1.github.io/AWS-SSH-Honeypot/)
+[![Geographic Connection Map](screenshots/12-geographic-connection-map.png)](https://nicholasmarshall1.github.io/AWS-SSH-Honeypot/)
 
 ## Phase 7 – Infrastructure Cleanup
 
@@ -236,7 +236,7 @@ The cleanup process included:
 - Deleting the AWS SSH key pair.
 - Removing the local private key file.
 
-![EC2 Instance Termination](screenshots/11-ec2-termination.webp)
+![EC2 Instance Termination](screenshots/11-ec2-termination.png)
 
 ## Key Findings
 
