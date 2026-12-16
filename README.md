@@ -61,7 +61,13 @@ Before exposing the honeypot to the internet, I created two Ubuntu Server virtua
 
 Both virtual machines were connected through a VMware LAN segment to isolate the testing environment from my personal network.
 
+![Honeypot Network Configuration](screenshots/01-honeypot-network.png)
+
+![Client Connectivity Test](screenshots/02-client-connectivity.png)
+
 ### Honeypot Validation
+
+![Cowrie Listener](screenshots/03-cowrie-listener.png)
 
 Once Cowrie was installed, I established an SSH connection from the test client to the honeypot and entered several commands within the simulated shell.
 
@@ -71,6 +77,8 @@ The commands used were:
 - pwd
 - ls -la
 - exit
+
+![SSH Decoy Session](screenshots/04-ssh-decoy-session.png)
 
 I then reviewed the Cowrie JSON logs and correlated the recorded commands with the corresponding session ID.
 
@@ -94,6 +102,8 @@ After successfully validating the local environment, I deployed a separate Cowri
 | IAM Role | None attached |
 | IMDSv2 | Required |
 
+![AWS Inbound Rules](screenshots/08-cloud-inbound-rules.webp)
+
 ### Security Configuration
 
 Knowing that there is an inherent risk associated with deploying a honeypot, I implemented network restrictions to reduce the risk of unauthorized access to my AWS instance. 
@@ -104,6 +114,10 @@ Knowing that there is an inherent risk associated with deploying a honeypot, I i
 | Custom TCP | TCP 2222 | 0.0.0.0/0 | Public honeypot activity |
 
 Before gathering any data, I had to remove the outbound security group rules to restrict the instance's ability to initiate any external connections, and I verified that Cowrie was actively listening on TCP port 2222 (Alternative SSH port).
+
+![AWS Outbound Restrictions](screenshots/06-cloud-outbound-restriction.webp)
+
+![Cloud Cowrie Listener](screenshots/07-cloud-cowrie-listener.png)
 
 ## Phase 3 – Data Collection
 
@@ -150,6 +164,8 @@ I used Python and Linux command-line utilities to parse the collected logs and i
 | Commands Entered | 0 |
 | Collection Duration | 72 Hours |
 
+![72-Hour Collection Statistics](screenshots/09-cowrie-72hr-statistics.png)
+
 ## Phase 5 – Successful Authentication Investigation
 
 During my investigation, I identified one successful authentication event recorded by Cowrie.
@@ -165,6 +181,8 @@ During my investigation, I identified one successful authentication event record
 | 02:14:51.779 | SSH key exchange |
 | 02:14:52.759 | Successful honeypot authentication |
 | 02:14:52.858 | Session terminated |
+
+![Successful Authentication Timeline](screenshots/10-successful-login-timeline.png)
 
 ### Investigation Findings
 
@@ -199,6 +217,8 @@ The United States, Indonesia, and the United Kingdom accounted for approximately
 
 [Launch Interactive Dashboard](https://nicholasmarshall1.github.io/AWS-SSH-Honeypot/)
 
+[![Geographic Connection Map](screenshots/12-geographic-connection-map.webp)](https://nicholasmarshall1.github.io/AWS-SSH-Honeypot/)
+
 ## Phase 7 – Infrastructure Cleanup
 
 After completing the collection period, I performed a cleanup of the AWS infrastructure and local administrative credentials.
@@ -215,6 +235,8 @@ The cleanup process included:
 - Deleting the honeypot security group.
 - Deleting the AWS SSH key pair.
 - Removing the local private key file.
+
+![EC2 Instance Termination](screenshots/11-ec2-termination.webp)
 
 ## Key Findings
 
